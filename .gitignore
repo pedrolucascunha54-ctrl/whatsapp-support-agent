@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+dados/
+estado/
+*.log
+.DS_Store
+config/segredos.json

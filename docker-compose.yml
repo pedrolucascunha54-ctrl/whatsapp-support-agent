@@ -1,0 +1,20 @@
+name: posvenda
+services:
+  posvenda:
+    image: node:20-alpine
+    container_name: posvenda
+    restart: unless-stopped
+    working_dir: /app
+    command: node server.js
+    env_file: .env
+    environment:
+      ARQUIVO_LOG: /dados/log.jsonl
+    volumes:
+      - ./:/app:ro
+      - ./dados:/dados
+    networks: [evolution]
+    mem_limit: 128m
+networks:
+  evolution:
+    external: true
+    name: evolution_interna
